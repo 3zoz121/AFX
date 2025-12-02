@@ -1,11 +1,42 @@
-<div align="center">
+# منصة ذكاء اصطناعي متكاملة (AFX)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+نموذج أولي لموقع ومنصة خلفية جاهزة لتشغيل نماذج ذكاء اصطناعي حديثة، مع تركيز على الأداء والأمان والتوسع.
 
-  <h1>Built with AI Studio</h2>
+## المكونات
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **الواجهة الأمامية (frontend/)**: تطبيق React/Vite بواجهة RTL يقدم مختبر محادثة، دليل API، ولوحات تدريب ونشر.
+- **الواجهة الخلفية (backend/)**: خدمة Express مع نقاط نهاية للمحادثة، جدولة التدريب، وفحص الصحة.
+- **الأمان**: استخدام Helmet، CORS مع قوائم السماح، واستقبال مفاتيح سرية عبر المتغيرات البيئية.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## التشغيل محلياً
 
-</div>
+### المتطلبات
+- Node.js 18+
+- pnpm أو npm
+
+### إعداد الواجهة الخلفية
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+### إعداد الواجهة الأمامية
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+يعمل الخادم الأمامي على المنفذ 5173 مع وكيل Proxy نحو `/api` في المنفذ 4000.
+
+## واجهات البرمجة الأساسية
+- `POST /api/chat`: إرسال نص وسياق للحصول على رد من النموذج.
+- `POST /api/train`: جدولة مهمة تدريب جديدة مع رابط البيانات ونوع النموذج.
+- `GET /api/health`: التحقق من صحة الخدمة.
+
+## نصائح للتوسع
+- أضف طبقة مصادقة JWT أو OAuth2 على المسارات الحساسة.
+- اربط سجلات المراقبة بـ Grafana/Prometheus وتفعيل التنبيهات.
+- استخدم حاويات و CI/CD للنشر (Blue/Green أو Canary) مع أسرار مخزنة في Vault/Secrets Manager.
